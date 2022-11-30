@@ -15,7 +15,7 @@ REDIS is responsible for storing the conversations, while FAST API coordinates t
 FAST API provides the application infrastructure for the conserver.  The transformation steps are developed as Python modules and loaded as tasks managed by FAST API.  As each task finishes, it notifies other system elements by publishing UUID of the vCon. Other tasks wait on these notifications, and when they receive the notification, they can act on that same vCon for whatever purpose they may have. In addition, FAST API provides a REST API to the store of vCons, and a simple UI to manage the conserver.
 
 
-#Day in the Life of a vCon
+# Day in the Life of a vCon
 
 
 To illustrate the normal operation of the conserver, let’s follow along as a conversation is extracted, transformed and the data is provided to a business team.  For this example, we’ll assume the Conserver is started and configured to take conversations from a Freeswitch system, transcribe them, look for a particular subject (recalls) and send those to a PostGres table for the operations team. 
