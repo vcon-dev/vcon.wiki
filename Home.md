@@ -1,20 +1,41 @@
 
 
 # vCons in Five Minutes
-
+## Summary
 A vCon (Virtual Conversation Container) is a standard container for storing and managing conversational data (such as transcripts and multimedia files) generated in business communication, particularly in customer-facing organizations. It contains metadata, dialog, analysis and attachments portions, which include information such as participant identification, conversation contents, sentiment analysis, context documents, and integrity checking information. vCons can be used to ease service integration, help with data management and privacy, and serve as input for communication analysis and machine learning tools. They are designed to be digital assets that are versioned and signed for data integrity and provenance. The use of vCons helps lower the cost and speed deployment of analysis tools and eases customer analysis across different product lines.
 
+## Object Format
 The vCon JSON object is a JSON representation of a virtual conversation, used to enable the interchange of conversation data between applications and lower layers of the network stack. The vCon has three forms: unsigned, signed, and encrypted. The unsigned form of vCon has a single top-level JSON object and is necessary for cases where the vCon is partially constructed or changes while the conversation is in progress. The signed and encrypted forms of vCon include the same top-level object. The vCon JSON object includes several keys and values such as: vcon (version of the JSON format), uuid (unique identifier for the vCon), subject (topic of the conversation), and redacted (reference to a less redacted version of the vCon).
 
-The parties portion of the vCon is a parameter that indicates the party or parties which generated the text or recording for a particular piece of dialog. The value of parties can be expressed as a single integer, an array of integers, or an array of arrays of integers.
+## Parties
+The Parties Object in JSON vCon is used to store information about the participants in a conversation. Each party involved in a conversation is represented as a separate object in the parties array. The Parties Object can include the following parameters:
+* id: a unique identifier for the party.
+* type: the type of party, such as "person", "group", or "system".
+* name: the name of the party.
+* address: the communication address or identifier for the party, such as a phone number or email address.
+* display: a display name or nickname for the party.
+* picture: a reference to an image file that represents the party, such as a profile picture.
+* role: the role of the party in the conversation, such as "initiator" or "recipient".
+* note: a note or description of the party.
+
+These parameters are used to provide a complete picture of each party involved in the conversation, which can be useful for analysis and other purposes. 
 
 Single channel recordings should have a parties value of the form UnsignedInt or UnsignedInt[], where the integer value or array of integer values are the indices to the Party Object(s) in the parties array that contributed to the mix for the single channel recording. The index for the Party Object should be included even if the indicated party was silent the entire piece of dialog.
 
 Multi-channel recordings must have a parties value that is an array of the same size as the number of channels in the recording. The values in that array are either an integer or an array of integers which are the indices to the parties that contributed to the mix for the associated channel of the recording. The index for Party Objects should be included even if the party was silent the entire conversation.
 
-The Dialog object refers to the text, audio, or video captured from the conversation. There are two defined types: "recording" and "text". The start time of the captured dialog is stored in the "start" field, and the duration is stored in the "duration" field. The parties involved in generating the dialog are stored in the "parties" field. The "mimetype" field indicates the media type of the dialog. The original filename of the dialog can be stored in the "filename" field. The dialog content is either stored in the "body" and "encoding" fields for inline dialog, or the "url", "alg", and "signature" fields for externally referenced dialog.
+## Dialog
+The Dialog object in a vCon is used to store information about text, audio, or video captured from a conversation. It contains the following parameters:
 
-Analysis Object
+* type (mandatory): either "recording" or "text"
+* start (mandatory): date and time for the beginning of the captured piece of dialog
+* duration (optional): duration in seconds of the referenced or included piece of dialog
+* parties (mandatory): parties which generated the text or recording
+* mimetype (optional for external references): media type of the piece of dialog
+* filename (optional): name of the file originally containing the dialog
+* body (for inline included dialog) or url (for externally referenced dialog)
+
+Additionally, for inline included dialog, there is an encoding parameter, and for externally referenced dialog, there are alg and signature parameters.Analysis Object
 
 The Analysis Object is used to store information about an analysis data related to the conversation. The analysis data can be included inline in the JSON file, or it can be an external file.
 Properties
