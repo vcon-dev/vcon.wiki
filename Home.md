@@ -37,6 +37,7 @@ The Dialog object in a vCon is used to store information about text, audio, or v
 
 Additionally, for inline included dialog, there is an encoding parameter, and for externally referenced dialog, there are alg and signature parameters.Analysis Object
 
+## Analysis
 The Analysis Object is used to store information about an analysis data related to the conversation. The analysis data can be included inline in the JSON file, or it can be an external file.
 Properties
 * type: This parameter is used to label the semantic type of analysis data. It is a string value and its value should be one of the following: "summary", "transcript", "translation", "sentiment", "tts".
@@ -51,7 +52,7 @@ Properties
 * alg: The alg parameter is used for externally referenced analysis. It contains the string representation of the algorithm used to generate the signature.
 * signature: The signature parameter is used for externally referenced analysis. It contains the signature for the analysis data.
 
-Attachment Object
+## Attachment
 
 The Attachment Object is used to include or reference ancillary documents related to the conversation. Any file type can be included or referenced here.
 Properties
