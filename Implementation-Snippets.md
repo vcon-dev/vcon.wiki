@@ -1,5 +1,5 @@
 # Sending a vCon to a slack channel. 
-
+`
 import requests
 import datetime
 def publish_to_slack(url, summary, link, call_at, duration):
@@ -24,7 +24,7 @@ def publish_to_slack(url, summary, link, call_at, duration):
         ]
     }
     response = requests.post(url, json=slack_messsage)
-
+`
 # Creating a transcript with DeepGram
 import traceback
 
